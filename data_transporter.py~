@@ -1,0 +1,42 @@
+# [[file:data_transporter.py]]
+from qgis.core import QgsProject, QgsVectorLayer, QgsFeature, QgsGeometry
+import psycopg2
+
+class DataTransporter:
+    def __init__(self, conn_details):
+        self.conn_details = conn_details
+
+    def upload_geopackage_layer(self, gpkg_path, table_name):
+        # 1. Load the GeoPackage layer
+        # The path format for GPKG is: path/to/file.gpkg|layername=name
+        vlayer = QgsVectorLayer(gpkg_path, "TransferLayer", "ogr")
+        
+        if not vlayer.isValid():
+            return False, "Could not load GeoPackage layer."
+
+        conn = None
+        try:
+            conn = psycopg2.connect(self.conn_details)
+            cur = conn.cursor()
+            
+            # 2. Iterate through features
+            features = vlayer.getFeatures()
+            for feat in features:
+                geom = feat.geometry()
+                wkt = geom.asWkt() # Convert geometry to text for the SQL
+                name_val = feat['name'] if 'name' in feat.fields().names() else "Unnamed"
+
+                # 3. Atomic Insert
+                cur.execute(f"""
+                    INSERT INTO architect_staging.{table_name} (name, geom) 
+                    VALUES (%s, ST_GeomFromText(%s, 4326));
+                """, (name_val, wkt))
+
+            conn.commit()
+            return True, f"Successfully moved {vlayer.featureCount()} features!"
+
+        except Exception as e:
+            if conn: conn.rollback()
+            return False, str(e)
+        finally:
+            if conn: conn.close()

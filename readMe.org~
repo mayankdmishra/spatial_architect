@@ -1,0 +1,7 @@
+spatial_schema_architect/
+├── __init__.py             # Makes this a Python package
+├── main.py                # The "Brain" (Plugin entry point)
+├── db_manager.py          # The "Builder" (PostGIS SQL logic)
+├── data_transporter.py    # The "Mover" (GPKG <-> PostGIS logic)
+├── metadata.txt           # The "ID Card" (Plugin info for QGIS)
+└── icon.png               # The "Face" (Toolbar icon)
