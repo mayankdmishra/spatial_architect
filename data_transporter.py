@@ -4,7 +4,7 @@ import psycopg2
 from qgis.core import (QgsVectorLayer, QgsVectorFileWriter, 
                        QgsFeature, QgsGeometry)
 from qgis.PyQt.QtWidgets import QMessageBox
-
+# delete this line. its a gitworking testing.
 class DataTransporter:
     def __init__(self, iface, conn_details):
         self.iface = iface
