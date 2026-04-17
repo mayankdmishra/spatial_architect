@@ -5,7 +5,7 @@ from qgis.PyQt.QtWidgets import QAction, QMessageBox, QInputDialog, QFileDialog
 from .db_manager import DatabaseManager
 from .data_transporter import DataTransporter
 
-class SpatialSchemaArchitect:
+class SpatialArchitect:
     def __init__(self, iface):
         self.iface = iface
         self.plugin_dir = os.path.dirname(__file__)
@@ -18,7 +18,7 @@ class SpatialSchemaArchitect:
         # Create the Action
         self.action = QAction(
             QIcon(icon_path),
-            "Run Spatial Schema Architect",
+            "Run Spatial Architect",
             self.iface.mainWindow()
         )
         
@@ -27,12 +27,12 @@ class SpatialSchemaArchitect:
         
         # Add to the 'Database' toolbar and menu
         self.iface.addToolBarIcon(self.action)
-        self.iface.addPluginToDatabaseMenu("Spatial Schema Architect", self.action)
+        self.iface.addPluginToDatabaseMenu("Spatial Architect", self.action)
 
     def unload(self):
         """Removes the plugin from the QGIS UI when disabled."""
         self.iface.removeToolBarIcon(self.action)
-        self.iface.removePluginDatabaseMenu("Spatial Schema Architect", self.action)
+        self.iface.removePluginDatabaseMenu("Spatial Architect", self.action)
 
     def run(self):
         # Configuration - In a real app, this would come from a settings file

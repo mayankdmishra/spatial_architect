@@ -1,6 +1,6 @@
 [general]
-name=Spatial Schema Architect
-description=An atomic transaction manager for professional PostGIS schema design and data transport.
+name=Spatial Architect
+description=An atomic transaction manager for PostGIS and Geopackage.
 about=This plugin facilitates the "Relational Foundations" workflow by automating schema creation and ensuring atomic data transfers between GeoPackage and PostGIS.
 version=0.1
 qgisMinimumVersion=3.0

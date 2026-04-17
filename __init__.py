@@ -5,5 +5,5 @@ def classFactory(iface):
     This function is called by QGIS to load the plugin.
     It returns a reference to the main plugin class.
     """
-    from .main import SpatialSchemaArchitect
-    return SpatialSchemaArchitect(iface)
+    from .main import SpatialArchitect
+    return SpatialArchitect(iface)
